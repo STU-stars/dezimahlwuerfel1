@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dezimalzahlen-Würfel</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #f4f6f8;
+      margin: 0;
+      gap: 24px;
+    }
+
+    .cube {
+      width: 200px;
+      height: 200px;
+      background: linear-gradient(135deg, #4f8cff, #2c5fd5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.5rem;
+      font-weight: bold;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      cursor: pointer;
+      user-select: none;
+      perspective: 600px;
+    }
+
+    .rolling {
+      animation: roll 0.8s ease-in-out;
+    }
+
+    @keyframes roll {
+      0%   { transform: rotateX(0deg) rotateY(0deg); }
+      25%  { transform: rotateX(90deg) rotateY(45deg); }
+      50%  { transform: rotateX(180deg) rotateY(90deg); }
+      75%  { transform: rotateX(270deg) rotateY(135deg); }
+      100% { transform: rotateX(360deg) rotateY(180deg); }
+    }
+
+    .hint {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .teacher-note {
+      font-size: 0.85rem;
+      color: #777;
+      max-width: 300px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cube" id="cube">?
+  </div>
+  <div class="hint">Antippen = Würfeln</div>
+
+  <div class="teacher-note">
+    Der Zahlenpool ist fest vorgegeben und kann von Schülern nicht verändert werden.
+  </div>
+
+  <script>
+    const cube = document.getElementById('cube');
+
+    // 🔒 Fester Zahlenpool (nur hier für Lehrkräfte anpassbar)
+    const pool = [
+      '0,1',
+      '0,25',
+      '0,5',
+      '1,2',
+      '2,75',
+      '1,21',
+      '1,12',
+      '1,22',
+      '1,221',
+      '1,20',
+      '1,112',
+      '0,24',
+      '0,251',
+      '0,215',
+      '0,45',
+      '0,50',
+      '0,05',
+      '1,02',
+    ];
+
+    cube.addEventListener('click', () => {
+      if (cube.classList.contains('rolling')) return;
+
+      cube.classList.add('rolling');
+      cube.textContent = '';
+
+      setTimeout(() => {
+        const randomIndex = Math.floor(Math.random() * pool.length);
+        cube.textContent = pool[randomIndex];
+        cube.classList.remove('rolling');
+      }, 800);
+    });
+  </script>
+
+</body>
+</html>
